@@ -4,6 +4,18 @@ import "@mantine/notifications/styles.css";
 import '@mantine/dates/styles.css';
 import "@/styles/a11y-overrides.css";
 
+// Polyfill URL.canParse for older browsers (required by mermaid v11)
+if (typeof URL.canParse !== "function") {
+  URL.canParse = function (url: string, base?: string): boolean {
+    try {
+      new URL(url, base);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+}
+
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import { mantineCssResolver, theme } from "@/theme";
